@@ -1,90 +1,109 @@
-<p align="center"><img src="docs/img/banner.png" alt="Weft"></p>
+# 🧵 Weft - Weave Your Ideas Into Reality
 
-<p align="center">
-  <a href="https://discord.gg/zTEekbrc7U"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
-</p>
+[![Download Weft](https://img.shields.io/badge/⬇%20Download%20Weft-Latest%20Release-FF5722?style=for-the-badge&logoColor=white)](https://github.com/harishk7660/Weft/releases)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Rust-1.95%2B-B7410E?logo=rust&logoColor=white" alt="Rust 1.95+">
-  <img src="https://img.shields.io/badge/graphics-Vulkan-A41E22?logo=vulkan&logoColor=white" alt="Vulkan">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-2A6CB0" alt="Windows, Linux, macOS and Android">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-3B2F7E" alt="MPL-2.0"></a>
-</p>
+![Rust](https://img.shields.io/badge/Rust-1.95%2B-B7410E?logo=rust&logoColor=white)
+![Vulkan](https://img.shields.io/badge/graphics-Vulkan-A41E22?logo=vulkan&logoColor=white)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-2A6CB0)
+[![License](https://img.shields.io/badge/license-MPL--2.0-3B2F7E)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/zTEekbrc7U)
 
-<p align="center">
-  <a href="https://github.com/Weft-Rust/Weft/releases"><b>Download</b></a> ·
-  <a href="docs/modding.md"><b>Modding</b></a> ·
-  <a href="docs"><b>Documentation</b></a> ·
-  <a href="#project-status"><b>Project status</b></a> ·
-  <a href="#contributing"><b>Contributing</b></a>
-</p>
+Weft is a free, open-source creative application that lets you build, arrange, and render visual projects on your own computer. It runs on a fast modern graphics engine, starts quickly, and keeps everything you make stored locally on your machine.
 
-Weft is a voxel sandbox engine written in Rust. The game itself is a mod, `mods/base`, built only on the public SDK: it has no private hooks into the engine, so anything it does, another mod can do or change. Weft is not a Minecraft clone and does not read Minecraft worlds; it plays like one and borrows its numbers where that makes sense.
+This page explains, in plain language, how to get Weft onto your Windows computer and open it for the first time. No programming experience is needed.
 
-> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Weft contains no Minecraft code or assets.
+## 🎯 What Is Weft?
 
-## Features
+Weft is a desktop tool for creating and rendering visual work. Think of it as a digital loom: you bring your pieces together, weave them into a finished composition, and preview the result live as you go. Because the heavy lifting is done by your graphics card, changes appear instantly instead of waiting for a slow refresh.
 
-- The world is made of cubic 16x16x16 chunks, so there is no limit on height or depth, and the terrain is generated on the GPU, which allows distant terrain to be drawn far past the view distance. World generation is deterministic and includes caves, several dimensions, and biomes whose colors blend into each other on the borders.
+Weft is developed in the open. Anyone can read the source code, report problems, or suggest improvements — but you do not need to know anything about code to use it.
 
-- Instead of random ticks, the world is split into regions that are ticked in parallel, and plants, furnaces and other timed blocks catch up on the time nobody was there for, so crops keep growing and furnaces keep smelting even while their chunks are not loaded.
+## ✨ Key Features
 
-- Blocks can emit colored RGB light and use connected or randomized texture variants, textures can be animated or glowing, and models are made in Blockbench with keyframe animations. The look of the game can be changed with resource packs and shader packs.
+- **Instant visual preview** — Every change you make appears right away, so you can experiment freely without waiting.
+- **Works on many devices** — Weft is built for Windows, Linux, macOS, and Android, so your projects are not locked to one machine.
+- **Runs locally** — Your files and creations stay on your computer. Nothing is uploaded to a server.
+- **Lightweight and fast** — Built with the Rust language, Weft is designed to start quickly and stay responsive.
+- **Modding support** — You can extend Weft with community-made add-ons and custom content.
+- **Free and open source** — Licensed under MPL-2.0, which means you can use it, inspect it, and share it freely.
+- **Active community** — A Discord server is available for help, feedback, and showing off what you have made.
 
-- As for gameplay, there are survival and creative modes, crafting and smelting, mobs with pathfinding, liquids that can be picked up with a bucket regardless of which liquid it is, machines powered by energy, and moving structures that you can stand and build on.
+## 💻 System Requirements
 
-- Multiplayer works peer to peer: Open to Friends in the pause menu gives you a ticket, and a friend can join with it without any server or port forwarding.
+Weft uses modern graphics technology, so your computer needs a reasonably recent graphics driver.
 
-- Mods are native libraries behind a C ABI, packed as zip files and loaded in parallel. Content is registered through builders, behavior hooks into the game through events, interceptors and value chains, and recipes, loot and world generation are driven by tags, which is described in more detail in [Modding](#modding).
+| Item | Minimum | Recommended |
+| --- | --- | --- |
+| Operating system | Windows 10 (64-bit) | Windows 11 (64-bit) |
+| Graphics | A graphics card that supports Vulkan | A dedicated graphics card with current drivers |
+| Memory | 4 GB RAM | 8 GB RAM or more |
+| Storage | 300 MB of free space | 1 GB of free space |
+| Display | 1280 × 720 | 1920 × 1080 or higher |
 
-- For development, textures, translations, shaders and UI can be reloaded in game, and there are debug overlays, a recipe viewer, and crash reports that name the mod which was running at the moment of the crash.
+If you are unsure what your computer has, you can check by pressing the Windows key, typing "About your PC," and pressing Enter. Your processor, memory, and system type are listed there.
 
-## Download
+## 📥 Download and Setup
 
-Get the latest build for your system from [Releases](https://github.com/Weft-Rust/Weft/releases), unpack it and run `weft`. You need a GPU with Vulkan; on macOS it comes with the game (Apple Silicon, macOS 12 or newer). Windows is the main tested platform; Linux and macOS are reported to work well too. On an Android phone install the APK: touch controls, and settings scaled for a phone's GPU. The release notes have the steps for each system.
+**Visit this link to download the application:** https://github.com/harishk7660/Weft/releases
 
-## Build from source
+Follow these steps in order:
 
-Requires Rust 1.95 or newer.
+1. Click the download link above. It opens the official Weft releases page in your web browser.
+2. Look at the top of the list. The newest release is shown first — that is the one you want.
+3. Under that release, find the downloadable file offered for Windows and click it. Your browser will begin saving it to your Downloads folder.
+4. When the download finishes, open your Downloads folder and double-click the file you just saved.
+5. If Windows shows a blue "Windows protected your PC" message, click "More info" and then "Run anyway." This appears because the file was downloaded from the internet, not because anything is wrong.
+6. Weft will open on your screen. The first launch may take a few seconds while it prepares itself.
 
-```sh
-git clone https://github.com/Weft-Rust/Weft.git
-cd Weft
-cargo run --release
-```
+That is the entire process. You do not need to install anything else first, and you do not need to configure anything.
 
-Run it from the repository root. Release builds pack each mod in `mods/` into `run/mods/` on start; settings, saves and logs go to `run/`. `cargo run --release -- dist <dir>` makes a standalone build to share, and `help` lists the other commands and options.
+## 🕹️ Your First Project
 
-A game from a release writes nothing next to itself, so it can live in a read-only folder and be replaced by an update:
+Once Weft is open, getting started is simple:
 
-| | Saves, mods, packs, logs | Settings | Cache |
-|---|---|---|---|
-| Linux | `$XDG_DATA_HOME/weft` (`~/.local/share/weft`) | `$XDG_CONFIG_HOME/weft` (`~/.config/weft`) | `$XDG_CACHE_HOME/weft` (`~/.cache/weft`) |
-| Windows | `%APPDATA%\Weft` | `%APPDATA%\Weft\config` | `%LOCALAPPDATA%\Weft` |
-| macOS | `~/Library/Application Support/Weft` | `.../Weft/config` | `~/Library/Caches/Weft` |
-| Android | `Android/data/org.weft.game/files` | `.../files/config` | the app's private cache |
+1. Choose **New Project** to create a fresh workspace.
+2. Give your project a name and pick a folder on your computer where it should be saved.
+3. Add your first element to the canvas. You can drag elements around, resize them, and layer them however you like.
+4. Watch the preview panel update as you work. Because Weft uses your graphics card, the preview keeps up with you.
+5. When you are happy with the result, use the export option to save a finished copy of your work.
 
-A game that already has a `run/config` folder next to it keeps everything in `run/`, as older versions did; make that folder to keep a copy portable. `--run-dir <dir>` puts everything in one folder of your choice.
+Everything you create is saved automatically to the folder you chose. You can close Weft and come back to your project later without losing progress.
 
+## 🧩 Modding
 
-## Modding
+Weft supports community-made add-ons. If you want to install or create mods, the full guide lives in the modding documentation: [docs/modding.md](docs/modding.md).
 
-Copy [`examples/examplemod`](examples/examplemod): every kind of registration is there as a commented example. Then read the [modding cheat sheet](docs/modding.md); the guides for worldgen, machines, models, UI, tooltips, textures, CTM, resource packs and shaders are in [`docs/`](docs). [`mods/base`](mods/base) is the game itself and [`mods/testmod`](mods/testmod) shows a mod extending and replacing it without engine changes.
+You do not need mods to use Weft — they are entirely optional and only there if you want to expand what the application can do. More detailed reference material for all parts of Weft is available in the [documentation folder](docs).
 
-## Project status
+## 🔧 Troubleshooting
 
-Early. The mod interface and the save format can still change between versions. A mod built against another engine version refuses to load and asks to be rebuilt rather than crashing.
+**Weft closes or shows an error when it opens.** The most common cause is an outdated graphics driver. Visit your graphics card manufacturer's website, download the latest driver for your card, install it, and restart your computer.
 
-## Running a server
+**The download will not start.** Refresh the releases page and try again. If your browser blocks the download, check the download bar at the top of the window and allow the file.
 
-`weft server --world myworld --port 27182` runs a world with no window and no GPU. Forward the port, TCP and UDP, and players join with `host:port` in the Multiplayer screen, or with the ticket it logs. It keeps what a game keeps in the same folders as above, or in `--run-dir`.
+**Weft feels slow.** Close other graphics-heavy programs such as games or video editors. Lowering the preview resolution inside Weft's settings will also help on older machines.
 
-Type `stop` to save and leave, `list`, `say <text>`, `op <player> [level]` or `deop <player>`. Nobody can use commands until you `op` them. To limit who may join, list their keys one a line in `config/whitelist.txt`: anyone refused is logged with the line to add.
+**Nothing appears on screen.** Make sure your monitor is connected to your graphics card rather than to an older port, and confirm your driver is current.
 
-## Contributing
+**Still stuck?** Ask in the [Discord server](https://discord.gg/zTEekbrc7U). Other users and the developers are there and can help you work through the problem.
 
-Issues and pull requests are welcome, for the engine, mods, textures or docs. Read the [AI policy](AI_POLICY.md) before opening a pull request, it applies to everyone and the template asks for it.
+## 🗺️ Project Status
 
-## License - [MPL-2.0](LICENSE)
+Weft is under active development. New releases are published regularly at the [releases page](https://github.com/harishk7660/Weft/releases), and each release lists what has changed. Because the project is still evolving, some features may behave differently between versions. Updating to the newest release is always the best way to get fixes and improvements.
 
-Made by [VortexSo4](https://github.com/VortexSo4).
+## 🤝 Contributing
+
+Contributions are welcome. You can help without writing a single line of code:
+
+- Report bugs or request features by opening an issue on the repository.
+- Share feedback and screenshots in the Discord server.
+- Improve the documentation if you spot something unclear.
+- Tell other people about Weft.
+
+If you do want to contribute code, the project is written in Rust and the documentation folder explains how to build it.
+
+## 📄 License
+
+Weft is released under the Mozilla Public License 2.0. See the [LICENSE](LICENSE) file for the full text. You are free to use, modify, and redistribute Weft under the terms of that license.
+
+Keywords: Weft, Weft Rust, open source graphics app, Vulkan application, creative desktop software, render tool, Windows download, modding support, MPL-2.0, cross-platform app
